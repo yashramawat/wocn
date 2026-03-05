@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>IPD Round · Wound & Stoma Care · AIIMS Jodhpur</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WSC Round">
+<meta name="theme-color" content="#0d7a4f">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WSC Round">
+<meta name="theme-color" content="#0d7a4f">
+<meta name="application-name" content="WSC IPD Round">
+<meta name="msapplication-TileColor" content="#0d7a4f">
+
+<!-- Apple touch icon (inline SVG as data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230d7a4f'/><text y='128' x='90' font-size='105' text-anchor='middle'>🩺</text></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zxing-js/0.21.3/index.min.js"></script>
+<style>
+:root {
+  --ink:#0b1f14; --ink2:#2d4a39; --ink3:#5a7a67; --ink4:#96b5a4; --ink5:#c8ddd3;
+  --bg:#f5f9f6; --surface:#ffffff; --surface2:#eef5f0;
+  --accent:#0d7a4f; --accent2:#16a361; --accent3:#22c97a;
+  --gold:#c8860a; --gold-l:#fef7e6; --gold-m:#fde68a;
+  --rose:#c4183c; --rose-l:#fff0f3; --rose-m:#fda4af;
+  --sky:#0369a1; --sky-l:#eff8ff; --sky-m:#93c5fd;
+  --violet:#6d28d9; --violet-l:#f5f3ff; --violet-m:#c4b5fd;
+  --coral:#e05a2b; --coral-l:#fff4ee; --coral-m:#fdba74;
+  --border:#dce9e2; --border2:#c4d9cc;
+  --sh:0 1px 4px rgba(11,31,20,.06),0 4px 16px rgba(11,31,20,.05);
+  --sh2:0 8px 32px rgba(11,31,20,.12),0 2px 8px rgba(11,31,20,.06);
+  --r:14px; --r2:10px;
+  --font:'DM Sans',sans-serif; --serif:'DM Serif Display',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ──────────────────────────────── */
+.hdr{
+  background:var(--surface);
+  border-bottom:1.5px solid var(--border);
+  padding:0 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:300;
+  height:62px;
+  box-shadow:var(--sh);
+}
+.hdr-brand{display:flex;align-items:center;gap:11px}
+.hdr-emblem{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 2px 8px rgba(13,122,79,.3);flex-shrink:0;
+}
+.hdr-name{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.1}
+.hdr-sub{font-size:10px;color:var(--ink4);font-weight:500;letter-spacing:.2px}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.hdr-clock{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:13px;font-weight:700;
+  padding:6px 12px;border-radius:20px;letter-spacing:.3px;text-align:right;
+  box-shadow:0 2px 8px rgba(13,122,79,.25);
+}
+.hdr-dt{font-size:9px;opacity:.8;margin-top:1px}
+
+/* ── BOTTOM NAV ──────────────────────────── */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:var(--surface);border-top:1.5px solid var(--border);
+  display:flex;box-shadow:0 -4px 20px rgba(11,31,20,.08);
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+.bn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:10px 4px 8px;cursor:pointer;font-size:10px;font-weight:600;
+  color:var(--ink4);border:none;background:none;
+  transition:color .2s;user-select:none;letter-spacing:.1px;
+}
+.bn-icon{font-size:21px;transition:transform .2s}
+.bn.active{color:var(--accent)}
+.bn.active .bn-icon{transform:scale(1.15)}
+.bn-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);
+  margin-top:3px;display:none}
+.bn.active .bn-dot{display:block}
+.notif-dot{
+  display:none;width:8px;height:8px;background:var(--rose);
+  border-radius:50%;border:2px solid var(--surface);
+  position:absolute;top:8px;right:calc(50% - 14px);
+}
+.notif-dot.show{display:block}
+.bn-wrap{position:relative;display:inline-block}
+
+/* ── PANELS ──────────────────────────────── */
+.main{padding:16px 14px 90px;max-width:600px;margin:auto}
+.panel{display:none}
+.panel.active{display:block;animation:appear .22s ease}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── WELCOME BANNER ──────────────────────── */
+.banner{
+  background:linear-gradient(135deg,#062c1a 0%,var(--accent) 55%,#0891b2 100%);
+  border-radius:var(--r);padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(13,122,79,.28);
+}
+.banner::before{content:'';position:absolute;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,.06);top:-60px;right:-40px}
+.banner::after{content:'';position:absolute;width:80px;height:80px;
+  border-radius:50%;background:rgba(255,255,255,.04);bottom:-30px;right:60px}
+.banner-g{font-family:var(--serif);font-size:20px;color:#fff;line-height:1.2}
+.banner-d{font-size:11px;color:rgba(255,255,255,.65);margin-top:4px;font-weight:500}
+.banner-ico{font-size:46px;position:relative;z-index:1}
+
+/* ── STATS GRID ──────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{
+  background:var(--surface);border-radius:var(--r);padding:13px 8px;
+  text-align:center;box-shadow:var(--sh);border:1.5px solid var(--border);
+  position:relative;overflow:hidden;cursor:pointer;transition:transform .15s;
+}
+.stat:active{transform:scale(.97)}
+.stat-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.stat-n{font-size:28px;font-weight:700;letter-spacing:-1px;line-height:1}
+.stat-l{font-size:9px;font-weight:600;color:var(--ink4);text-transform:uppercase;
+  letter-spacing:.5px;margin-top:3px}
+
+/* ── SECTION HEADER ─────────────────────── */
+.sec{display:flex;align-items:center;gap:8px;margin:20px 0 10px}
+.sec-pill{
+  font-size:10px;font-weight:700;color:var(--accent);
+  background:var(--surface2);border:1.5px solid var(--border2);
+  padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;
+  white-space:nowrap;
+}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-count{
+  font-size:11px;font-weight:700;color:var(--ink4);
+  background:var(--bg);border:1px solid var(--border);
+  padding:2px 8px;border-radius:20px;flex-shrink:0;
+}
+
+/* ── REMINDER CARD ───────────────────────── */
+.remind{
+  background:var(--gold-l);border:2px solid var(--gold-m);
+  border-radius:var(--r);padding:14px 16px;margin-bottom:16px;
+  box-shadow:0 4px 16px rgba(200,134,10,.12);
+}
+.remind-hd{font-size:13px;font-weight:700;color:#78350f;
+  margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.remind-row{display:flex;align-items:flex-start;justify-content:space-between;
+  padding:8px 0;border-bottom:1px solid var(--gold-m);gap:10px}
+.remind-row:last-child{border-bottom:none;padding-bottom:0}
+.remind-name{font-size:14px;font-weight:700;color:#78350f}
+.remind-info{font-size:11px;color:#a16207;font-weight:500;margin-top:2px}
+
+/* ── PATIENT CARD ────────────────────────── */
+.pt{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r);margin-bottom:10px;
+  box-shadow:var(--sh);overflow:hidden;transition:all .18s;
+}
+.pt:active{transform:scale(.995);box-shadow:var(--sh2)}
+.pt-body{padding:13px 14px;display:flex;align-items:flex-start;gap:12px}
+.pt-av{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.av-wound    {background:linear-gradient(135deg,#fff0f3,#ffe4e6);border:1.5px solid var(--rose-m)}
+.av-stoma    {background:linear-gradient(135deg,#fef7e6,#fef3c7);border:1.5px solid #fcd34d}
+.av-pressure {background:linear-gradient(135deg,var(--violet-l),#ede9fe);border:1.5px solid var(--violet-m)}
+.av-fistula  {background:linear-gradient(135deg,var(--coral-l),#ffe8d9);border:1.5px solid var(--coral-m)}
+.av-chronic  {background:linear-gradient(135deg,var(--sky-l),#dbeafe);border:1.5px solid var(--sky-m)}
+.av-both     {background:linear-gradient(135deg,var(--surface2),#e2f5ea);border:1.5px solid var(--border2)}
+.pt-name{font-size:15px;font-weight:700;letter-spacing:-.1px;margin-bottom:5px}
+.pt-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.tag{
+  padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;
+  background:var(--bg);border:1px solid var(--border);color:var(--ink3);
+}
+.tag-type{background:var(--surface2);border-color:var(--border2)}
+.tag-g{background:var(--surface2);border-color:var(--border2);color:var(--accent)}
+.tag-a{background:var(--gold-l);border-color:var(--gold-m);color:#92400e}
+.tag-r{background:var(--rose-l);border-color:var(--rose-m);color:var(--rose)}
+.tag-b{background:var(--sky-l);border-color:var(--sky-m);color:var(--sky)}
+.tag-v{background:var(--violet-l);border-color:var(--violet-m);color:var(--violet)}
+.pt-extra{font-size:11px;color:var(--ink3);font-weight:500;line-height:1.5;margin-top:3px}
+.pt-del{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  background:var(--rose-l);border:1.5px solid var(--rose-m);
+  color:var(--rose);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:14px;transition:background .15s;
+}
+.pt-del:active{background:#fecdd3}
+
+/* STEP STRIP */
+.sstrip{display:flex;border-top:1.5px solid var(--border)}
+.ss{
+  flex:1;padding:9px 4px;text-align:center;font-size:10px;font-weight:600;
+  color:var(--ink4);border-right:1px solid var(--border);
+  cursor:pointer;transition:all .18s;user-select:none;letter-spacing:.1px;
+}
+.ss:last-child{border-right:none}
+.ss-ico{font-size:17px;display:block;margin-bottom:2px}
+.ss.done {background:linear-gradient(135deg,#e8f5ed,#d1f0e0);color:var(--accent)}
+.ss.curr {background:linear-gradient(135deg,var(--gold-l),#fef3c7);color:var(--gold)}
+.ss.next {background:linear-gradient(135deg,var(--sky-l),#dbeafe);color:var(--sky)}
+.ss:active{opacity:.7}
+
+/* FU BADGE */
+.fu{display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.fu-o {background:var(--rose-l);color:var(--rose);border:1px solid var(--rose-m)}
+.fu-t {background:var(--gold-l);color:#92400e;border:1px solid var(--gold-m)}
+.fu-tm{background:var(--sky-l);color:var(--sky);border:1px solid var(--sky-m)}
+.fu-ok{background:var(--surface2);color:var(--accent);border:1px solid var(--border2)}
+
+/* ── FORM ────────────────────────────────── */
+.fcard{background:var(--surface);border-radius:var(--r);
+  box-shadow:var(--sh);border:1.5px solid var(--border);
+  margin-bottom:14px;overflow:hidden}
+.fcard-hd{
+  padding:14px 18px;font-size:14px;font-weight:700;
+  color:#fff;display:flex;align-items:center;gap:9px;letter-spacing:-.1px;
+}
+.fhd-g{background:linear-gradient(135deg,#062c1a,var(--accent) 80%)}
+.fcard-body{padding:18px}
+
+.flbl{
+  font-size:11px;font-weight:700;color:var(--ink3);
+  text-transform:uppercase;letter-spacing:.6px;
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.ftag{
+  font-size:10px;font-weight:600;color:var(--ink4);
+  background:var(--bg);border:1px solid var(--border);
+  padding:1px 8px;border-radius:20px;text-transform:none;letter-spacing:0;
+}
+.freq{color:var(--rose);font-size:13px;line-height:1}
+.fgrp{margin-bottom:16px}
+
+input,select,textarea{
+  background:var(--surface2);border:2px solid var(--border);
+  border-radius:10px;color:var(--ink);font-family:var(--font);
+  font-size:16px;padding:12px 14px;outline:none;width:100%;
+  font-weight:500;transition:all .2s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,122,79,.12);
+  background:var(--surface);
+}
+textarea{resize:none;height:72px;font-size:14px}
+
+/* STEPPER */
+.stepper{
+  display:flex;align-items:center;border:2px solid var(--border);
+  border-radius:10px;overflow:hidden;background:var(--surface);max-width:155px;
+}
+.stp-b{
+  width:46px;height:46px;background:var(--surface2);border:none;
+  font-size:22px;font-weight:700;color:var(--accent);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+}
+.stp-b:active{background:var(--surface2)}
+.stp-v{
+  flex:1;text-align:center;font-size:18px;font-weight:700;color:var(--ink);
+  background:var(--surface);padding:10px 0;
+  border-left:2px solid var(--border);border-right:2px solid var(--border);
+}
+
+/* TAP GRID */
+.tg{display:grid;gap:8px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+
+.tap{
+  padding:13px 7px;border-radius:12px;
+  border:2px solid var(--border);background:var(--surface2);
+  font-size:12px;font-weight:600;color:var(--ink3);
+  cursor:pointer;text-align:center;transition:all .15s;
+  user-select:none;line-height:1.3;position:relative;
+}
+.tap .ti{font-size:22px;display:block;margin-bottom:4px}
+.tap:active{transform:scale(.94)}
+.ck{display:none;position:absolute;top:5px;right:7px;
+  font-size:11px;font-weight:900;color:var(--accent)}
+/* selected states */
+.tap.on   {border-color:var(--accent);background:var(--surface2) ;color:var(--accent)}
+.tap.on-g {border-color:var(--accent2);background:#e8f7ee;color:var(--ink2)}
+.tap.on-a {border-color:var(--gold);background:var(--gold-l);color:#78350f}
+.tap.on-r {border-color:var(--rose);background:var(--rose-l);color:var(--rose)}
+.tap.on-b {border-color:var(--sky);background:var(--sky-l);color:var(--sky)}
+.tap.on-v {border-color:var(--violet);background:var(--violet-l);color:var(--violet)}
+.tap.on-pk{border-color:#db2777;background:#fdf2f8;color:#db2777}
+.tap.on .ck,.tap.on-g .ck,.tap.on-a .ck,.tap.on-r .ck,.tap.on-b .ck,.tap.on-v .ck,.tap.on-pk .ck{display:block}
+
+/* TYPE BUTTONS — larger colored cards */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.type-btn{
+  padding:16px 10px;border-radius:13px;border:2px solid var(--border);
+  background:var(--surface);cursor:pointer;text-align:center;
+  transition:all .15s;user-select:none;position:relative;
+}
+.type-btn .tb-ico{font-size:28px;display:block;margin-bottom:6px}
+.type-btn .tb-lbl{font-size:13px;font-weight:700;color:var(--ink2);line-height:1.3}
+.type-btn .tb-sub{font-size:10px;color:var(--ink4);margin-top:2px;font-weight:500}
+.type-btn:active{transform:scale(.95)}
+.type-btn.sel-wound   {border-color:var(--rose);background:var(--rose-l)}
+.type-btn.sel-stoma   {border-color:var(--gold);background:var(--gold-l)}
+.type-btn.sel-pressure{border-color:var(--violet);background:var(--violet-l)}
+.type-btn.sel-fistula {border-color:var(--coral);background:var(--coral-l)}
+.type-btn.sel-chronic {border-color:var(--sky);background:var(--sky-l)}
+.type-btn .tb-ck{display:none;position:absolute;top:8px;right:10px;
+  font-size:14px;color:var(--accent)}
+.type-btn.sel-wound .tb-ck,.type-btn.sel-stoma .tb-ck,
+.type-btn.sel-pressure .tb-ck,.type-btn.sel-fistula .tb-ck,
+.type-btn.sel-chronic .tb-ck{display:block}
+
+/* BUTTONS */
+.btn{
+  padding:13px 20px;border-radius:12px;font-size:14px;font-weight:700;
+  cursor:pointer;border:none;font-family:var(--font);transition:all .18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn-main{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;box-shadow:0 4px 14px rgba(13,122,79,.3);
+}
+.btn-main:active{transform:scale(.98);opacity:.92}
+.btn-amber{background:linear-gradient(135deg,#b45309,var(--gold));color:#fff;
+  box-shadow:0 4px 12px rgba(200,134,10,.25)}
+.btn-amber:active{transform:scale(.98)}
+.btn-sky{background:linear-gradient(135deg,#0369a1,var(--sky));color:#fff;
+  box-shadow:0 4px 12px rgba(3,105,161,.25)}
+.btn-sky:active{transform:scale(.98)}
+.btn-ghost{background:var(--surface);color:var(--ink3);border:2px solid var(--border)}
+.btn-ghost:active{background:var(--surface2)}
+.btn-sm{padding:9px 15px;font-size:13px;border-radius:10px}
+.btn-xs{padding:7px 12px;font-size:11px;border-radius:9px}
+.btn-full{width:100%}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* DIVIDER */
+.div{display:flex;align-items:center;gap:8px;margin:18px 0 14px}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border)}
+.div span{font-size:10px;font-weight:700;color:var(--ink4);
+  text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}
+
+/* SCAN BTN */
+.scan-btn{
+  padding:12px 14px;border-radius:10px;
+  border:2px solid #0891b2;background:#e0f5fb;
+  color:#0891b2;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .15s;
+}
+.scan-btn:active{background:#bae8f5}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:32px 16px;color:var(--ink5)}
+.empty-ico{font-size:42px;display:block;margin-bottom:10px}
+.empty p{font-size:13px;font-weight:600;color:var(--ink4)}
+
+/* REPORT */
+.rpt-box{
+  background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;
+  padding:15px;font-family:'Courier New',monospace;font-size:11.5px;
+  line-height:1.85;white-space:pre-wrap;color:var(--ink3);
+  max-height:380px;overflow-y:auto;margin-top:12px;
+}
+
+/* ── MODAL ───────────────────────────────── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:rgba(11,31,20,.55);align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--surface);border-radius:22px 22px 0 0;
+  padding:0 0 env(safe-area-inset-bottom,20px);
+  width:100%;max-width:600px;
+  animation:sheetUp .25s cubic-bezier(.22,.68,0,1.1);
+  max-height:94vh;overflow-y:auto;
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-inner{padding:20px 18px 24px}
+.drag{width:40px;height:5px;background:var(--border);
+  border-radius:3px;margin:14px auto 0}
+.modal-hd{font-family:var(--serif);font-size:20px;color:var(--ink);
+  margin-bottom:3px;margin-top:16px;display:flex;align-items:center;gap:10px}
+.modal-sub{font-size:12px;color:var(--ink4);font-weight:500;margin-bottom:20px}
+
+/* ── SCANNER ─────────────────────────────── */
+.scan-ov{
+  display:none;position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,.92);align-items:center;justify-content:center;
+  backdrop-filter:blur(10px);
+}
+.scan-ov.open{display:flex}
+.scan-box{
+  background:var(--surface);border-radius:22px;padding:20px;
+  width:88%;max-width:340px;animation:popIn .24s ease;
+}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#sv-w{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;
+  background:#000;position:relative;border:3px solid var(--accent2)}
+#sv{width:100%;height:100%;object-fit:cover;display:block}
+.scan-anim{position:absolute;left:10%;right:10%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent2),transparent);
+  animation:scanMove 1.8s ease-in-out infinite;
+  box-shadow:0 0 12px var(--accent2)}
+@keyframes scanMove{0%{top:15%}50%{top:80%}100%{top:15%}}
+.scan-corners::before,.scan-corners::after{content:'';position:absolute;
+  width:26px;height:26px;border-color:var(--accent2);border-style:solid}
+.scan-corners::before{top:8px;left:8px;border-width:4px 0 0 4px;border-radius:5px 0 0 0}
+.scan-corners::after{bottom:8px;right:8px;border-width:0 4px 4px 0;border-radius:0 0 5px 0}
+.scan-res{margin-top:12px;padding:11px;border-radius:11px;
+  background:var(--surface2);border:2px solid var(--border2);
+  font-weight:700;font-size:14px;color:var(--accent);display:none;text-align:center}
+#scan-st{font-size:12px;color:var(--ink4);text-align:center;margin-top:8px;font-weight:600}
+
+/* ── BODY MAP ── */
+.view-btn{
+  padding:7px 14px;border-radius:9px;border:2px solid var(--border);
+  background:var(--surface2);color:var(--ink3);font-size:12px;font-weight:700;
+  cursor:pointer;font-family:var(--font);transition:all .15s;
+}
+.view-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px rgba(13,122,79,.25)}
+.view-btn:active{transform:scale(.96)}
+.pin{
+  position:absolute;transform:translate(-50%,-100%);
+  pointer-events:none;animation:pinPop .25s cubic-bezier(.22,.68,0,1.4);z-index:10;
+}
+@keyframes pinPop{from{transform:translate(-50%,-60%);opacity:0}to{transform:translate(-50%,-100%);opacity:1}}
+.pin-dot{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--rose);border:2.5px solid #fff;
+  box-shadow:0 2px 8px rgba(196,24,60,.45);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;
+}
+.pin::after{content:'';display:block;width:2px;height:8px;
+  background:var(--rose);margin:0 auto;border-radius:0 0 2px 2px;}
+.loc-tag-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--rose-l);border:1.5px solid var(--rose-m);
+  border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--rose);
+  animation:pinPop .2s ease;
+}
+.loc-tag-item button{
+  background:none;border:none;color:var(--rose);font-size:15px;
+  cursor:pointer;padding:0 2px;line-height:1;width:auto;
+}
+#body-front svg,#body-back svg{filter:drop-shadow(0 4px 12px rgba(11,31,20,.1));display:block;}
+
+/* ── INSTALL BANNER ── */
+.install-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:500;
+  background:linear-gradient(135deg,#062c1a,var(--accent));
+  padding:12px 16px 12px;
+  display:none;align-items:center;gap:12px;
+  box-shadow:0 -4px 20px rgba(13,122,79,.4);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+}
+.install-bar.show{display:flex}
+.install-bar-txt{flex:1;color:#fff}
+.install-bar-title{font-size:14px;font-weight:800;line-height:1.2}
+.install-bar-sub{font-size:11px;opacity:.75;margin-top:2px;font-weight:500}
+.install-btn{
+  padding:10px 18px;border-radius:10px;background:#fff;
+  color:var(--accent);font-size:13px;font-weight:800;
+  border:none;cursor:pointer;font-family:var(--font);
+  white-space:nowrap;flex-shrink:0;transition:opacity .15s;
+}
+.install-btn:active{opacity:.85}
+.install-close{
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);
+  border:none;color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* ── OFFLINE TOAST ── */
+.toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;
+  font-size:13px;font-weight:700;z-index:600;transition:transform .3s ease;
+  white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-emblem">🩺</div>
+    <div>
+      <div class="hdr-name">Wound &amp; Stoma Care</div>
+      <div class="hdr-sub">IPD ROUND · AIIMS JODHPUR</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <div class="hdr-clock">
+      <div id="clk">--:--</div>
+      <div class="hdr-dt" id="hdt"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div class="panel active" id="tab-dash">
+  <div class="banner">
+    <div style="position:relative;z-index:1">
+      <div class="banner-g" id="greet">Good Morning</div>
+      <div class="banner-d" id="gdate">Wound &amp; Stoma Care Clinic · AIIMS Jodhpur</div>
+    </div>
+    <div class="banner-ico">🌿</div>
+  </div>
+
+  <div id="remind-box"></div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="sec">
+    <div class="sec-pill">📞 Pending Calls</div>
+    <div class="sec-line"></div>
+    <div class="sec-count" id="cnt-p">0</div>
+  </div>
+  <div id="list-pending"></div>
+
+  <div class="sec">
+    <div class="sec-pill" style="color:var(--sky);border-color:#bae6fd;background:var(--sky-l)">📅 Follow-up Due</div>
+    <div class="sec-line"></div>
+    <div class="sec-count" id="cnt-f">0</div>
+  </div>
+  <div id="list-fu"></div>
+
+  <div class="sec">
+    <div class="sec-pill" style="color:var(--ink3);border-color:var(--border2);background:var(--surface2)">✅ Completed Today</div>
+    <div class="sec-line"></div>
+    <div class="sec-count" id="cnt-d">0</div>
+  </div>
+  <div id="list-done"></div>
+</div>
+
+<!-- ═══════════════ NEW CALL ═══════════════ -->
+<div class="panel" id="tab-add">
+<div class="fcard">
+  <div class="fcard-hd fhd-g">📞 Log New IPD Call</div>
+  <div class="fcard-body">
+
+    <!-- CR Number -->
+    <div class="fgrp">
+      <div class="flbl">CR / IPD Number <span class="ftag">Optional — scan or type</span></div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="f-cr" placeholder="Scan barcode or enter manually" inputmode="numeric" style="flex:1">
+        <button class="scan-btn" onclick="openScan()">📷</button>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div class="fgrp">
+      <div class="flbl">Patient Name <span class="freq">*</span></div>
+      <input type="text" id="f-name" placeholder="Full name">
+    </div>
+
+    <!-- Age + Gender -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="fgrp">
+      <div>
+        <div class="flbl">Age (years)</div>
+        <div class="stepper">
+          <button class="stp-b" onclick="chAge(-1)">−</button>
+          <div class="stp-v" id="age-v">45</div>
+          <button class="stp-b" onclick="chAge(1)">+</button>
+        </div>
+      </div>
+      <div>
+        <div class="flbl">Gender</div>
+        <div class="tg g3">
+          <div class="tap" id="gn-m" onclick="selG('Male')"><span class="ti">👨</span>M<span class="ck">✔</span></div>
+          <div class="tap on-pk" id="gn-f" onclick="selG('Female')"><span class="ti">👩</span>F<span class="ck">✔</span></div>
+          <div class="tap" id="gn-o" onclick="selG('Other')"><span class="ti">🧑</span>O<span class="ck">✔</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ward -->
+    <div class="fgrp">
+      <div class="flbl">Ward</div>
+      <div class="tg g3" id="ward-g" style="margin-bottom:8px">
+        <div class="tap" onclick="pickW(this)"><span class="ti">🔪</span>Surgery<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">🦴</span>Ortho<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">🧠</span>Neuro<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">❤️</span>Medicine<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">👶</span>Paeds<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">🏥</span>ICU<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">👩‍⚕️</span>Gynae<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">🫀</span>Cardio<span class="ck">✔</span></div>
+        <div class="tap" onclick="pickW(this)"><span class="ti">🫁</span>Pulm<span class="ck">✔</span></div>
+      </div>
+      <input type="text" id="f-ward" placeholder="Or type ward / bed number">
+    </div>
+
+    <!-- Call Time -->
+    <div class="fgrp">
+      <div class="flbl">Call Received</div>
+      <input type="time" id="f-time">
+    </div>
+
+    <!-- Care Category -->
+    <div class="fgrp">
+      <div class="flbl">Care Category <span class="freq">*</span></div>
+      <div class="type-grid" id="type-g">
+        <div class="type-btn" onclick="selType('wound')">
+          <span class="tb-ico">🩹</span>
+          <div class="tb-lbl">Wound Care</div>
+          <div class="tb-sub">Surgical / Traumatic</div>
+          <span class="tb-ck">✔</span>
+        </div>
+        <div class="type-btn" onclick="selType('stoma')">
+          <span class="tb-ico">🔵</span>
+          <div class="tb-lbl">Stoma Care</div>
+          <div class="tb-sub">Colostomy / Ileostomy</div>
+          <span class="tb-ck">✔</span>
+        </div>
+        <div class="type-btn" onclick="selType('pressure')">
+          <span class="tb-ico">🛏️</span>
+          <div class="tb-lbl">Pressure Ulcer</div>
+          <div class="tb-sub">Bed sore / Decubitus</div>
+          <span class="tb-ck">✔</span>
+        </div>
+        <div class="type-btn" onclick="selType('fistula')">
+          <span class="tb-ico">🩸</span>
+          <div class="tb-lbl">Fistula / Drain</div>
+          <div class="tb-sub">Entero-cutaneous / Drain</div>
+          <span class="tb-ck">✔</span>
+        </div>
+        <div class="type-btn" onclick="selType('chronic')">
+          <span class="tb-ico">⏳</span>
+          <div class="tb-lbl">Chronic Wound</div>
+          <div class="tb-sub">Diabetic / Venous / Arterial</div>
+          <span class="tb-ck">✔</span>
+        </div>
+        <div class="type-btn" onclick="selType('both')">
+          <span class="tb-ico">✳️</span>
+          <div class="tb-lbl">Multiple / Both</div>
+          <div class="tb-sub">Wound + Stoma</div>
+          <span class="tb-ck">✔</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-main btn-full" onclick="saveCall()">
+      💾 Save &amp; Go to Dashboard
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ PATIENT LIST ═══════════════ -->
+<div class="panel" id="tab-list">
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <input type="text" id="srch" placeholder="🔍  Search name, CR number, ward…"
+      oninput="renderList()" style="flex:1;min-width:120px">
+    <select id="fstat" onchange="renderList()" style="width:130px">
+      <option value="">All Status</option>
+      <option value="Call">📞 Called</option>
+      <option value="Attended">👁 Attended</option>
+      <option value="Dressing Done">🩹 Dressed</option>
+      <option value="Follow-up">📅 Follow-up</option>
+    </select>
+  </div>
+  <div id="all-list"></div>
+</div>
+
+<!-- ═══════════════ REPORT ═══════════════ -->
+<div class="panel" id="tab-rpt">
+<div class="fcard">
+  <div class="fcard-hd fhd-g">📋 Daily Round Report</div>
+  <div class="fcard-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" class="fgrp">
+      <div>
+        <div class="flbl">Date</div>
+        <input type="date" id="rpt-date">
+      </div>
+      <div>
+        <div class="flbl">Nurse</div>
+        <input type="text" id="rpt-nurse" value="Wound & Stoma Care Nurse">
+      </div>
+    </div>
+    <div class="fgrp">
+      <div class="flbl">Remarks <span class="ftag">Optional</span></div>
+      <textarea id="rpt-rem" placeholder="Supplies needed, escalations, special observations…"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-main btn-sm" onclick="genRpt()">⚙️ Generate</button>
+      <button class="btn btn-ghost btn-sm" onclick="printRpt()">🖨 Print</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyRpt()">📋 Copy</button>
+    </div>
+    <div id="rpt-out"></div>
+  </div>
+</div>
+</div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bn active" id="bn-dash" onclick="goTab('dash')">
+    <div class="bn-wrap">
+      <div class="bn-icon">📊</div>
+      <div class="notif-dot" id="notif-dot"></div>
+    </div>
+    Home<div class="bn-dot"></div>
+  </button>
+  <button class="bn" id="bn-add" onclick="goTab('add')">
+    <div class="bn-icon">📞</div>New Call<div class="bn-dot"></div>
+  </button>
+  <button class="bn" id="bn-list" onclick="goTab('list')">
+    <div class="bn-icon">🗂</div>Patients<div class="bn-dot"></div>
+  </button>
+  <button class="bn" id="bn-rpt" onclick="goTab('rpt')">
+    <div class="bn-icon">📋</div>Report<div class="bn-dot"></div>
+  </button>
+</div>
+
+<!-- ═══ ATTEND MODAL ═══ -->
+<div class="overlay" id="ov-attend">
+<div class="modal">
+  <div class="drag"></div>
+  <div class="modal-inner">
+    <div class="modal-hd">👁 Step 1 — Attend Patient</div>
+    <div class="modal-sub" id="ma-sub">Loading…</div>
+
+    <div class="fgrp">
+      <div class="flbl">Time Attended</div>
+      <input type="time" id="ma-time">
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Patient Condition</div>
+      <div class="tg g2" id="ma-obs">
+        <div class="tap" onclick="sT(this,'ma-ob')"><span class="ti">✅</span>Stable<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'ma-ob')"><span class="ti">🟡</span>Improving<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'ma-ob')"><span class="ti">⚠️</span>Worsening<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'ma-ob')"><span class="ti">🔴</span>Critical<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Notes <span class="ftag">Optional</span></div>
+      <textarea id="ma-note" placeholder="Any special observation…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="closeOv('ov-attend')">Cancel</button>
+      <button class="btn btn-amber btn-sm" onclick="saveAttend()">✅ Attended → Do Dressing</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ DRESSING MODAL ═══ -->
+<div class="overlay" id="ov-dress">
+<div class="modal">
+  <div class="drag"></div>
+  <div class="modal-inner">
+    <div class="modal-hd">🩹 Step 2 — Dressing</div>
+    <div class="modal-sub" id="md-sub">Loading…</div>
+
+    <div class="fgrp">
+      <div class="flbl">Wound / Lesion Type</div>
+      <div class="tg g2" id="md-wt">
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🔪</span>Surgical Wound<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🛏️</span>Pressure Ulcer<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🦶</span>Diabetic Foot<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🔵</span>Stoma Site<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🩸</span>Fistula / Drain<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">🔥</span>Burns<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">⏳</span>Chronic Wound<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-wtype')"><span class="ti">📌</span>Other<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Grade / Stage <span class="ftag">Optional</span></div>
+      <div class="tg g4" id="md-stage">
+        <div class="tap" onclick="sT(this,'md-stg')">I<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-stg')">II<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-stg')">III<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-stg')">IV<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Exudate</div>
+      <div class="tg g4" id="md-exu">
+        <div class="tap" onclick="sT(this,'md-ex')"><span class="ti">⬜</span>Nil<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-ex')"><span class="ti">🟡</span>Min<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-ex')"><span class="ti">🟠</span>Mod<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-ex')"><span class="ti">🔴</span>Heavy<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Wound Condition</div>
+      <div class="tg g2" id="md-cond">
+        <div class="tap" onclick="sT(this,'md-cd')">🌱 Granulating<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-cd')">🟤 Sloughy<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-cd')">⬛ Necrotic<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-cd')">💊 Infected<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-cd')">✨ Epithelialising<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-cd')">🔒 Healed<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Dressing Applied</div>
+      <div class="tg g3" id="md-dr">
+        <div class="tap" onclick="sT(this,'md-dress')">Hydrocolloid<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-dress')">Foam<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-dress')">Alginate<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-dress')">Silicone<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-dress')">NPWT<span class="ck">✔</span></div>
+        <div class="tap" onclick="sT(this,'md-dress')">Simple<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Interventions Done <span class="ftag">Select all that apply</span></div>
+      <div class="tg g2" id="md-int">
+        <div class="tap" onclick="mT(this,'md-inter')">🩹 Dressing Change<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">💧 Wound Irrigation<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">✂️ Debridement<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">📚 Patient Education<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">🔄 Appliance Change<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">🔬 Swab Sent<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">📋 Referral Made<span class="ck">✔</span></div>
+        <div class="tap" onclick="mT(this,'md-inter')">💉 Medication<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <!-- BODY MAP -->
+    <div class="fgrp">
+      <div class="flbl">Wound Location <span class="ftag">Tap on body to mark</span></div>
+
+      <!-- Front / Back toggle -->
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="view-btn active" id="vb-front" onclick="showView('front')">👁 Front</button>
+        <button class="view-btn" id="vb-back" onclick="showView('back')">🔄 Back</button>
+        <button class="view-btn" id="vb-clear" onclick="clearPins()" style="margin-left:auto;color:var(--rose);border-color:var(--rose-m)">🗑 Clear</button>
+      </div>
+
+      <!-- Body diagram container -->
+      <div style="position:relative;display:flex;justify-content:center;align-items:flex-start;gap:16px">
+
+        <!-- FRONT VIEW -->
+        <div id="body-front" style="position:relative;user-select:none;cursor:crosshair" onclick="pinDrop(event,'front')" ontouchend="handleTouch(event,'front')">
+          <svg width="160" height="340" viewBox="0 0 160 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body outline front -->
+            <!-- Head -->
+            <ellipse cx="80" cy="28" rx="22" ry="26" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Neck -->
+            <rect x="72" y="50" width="16" height="14" rx="4" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Torso -->
+            <path d="M42 64 Q30 68 28 100 L26 160 Q26 168 34 168 L126 168 Q134 168 134 160 L132 100 Q130 68 118 64 Q102 58 80 58 Q58 58 42 64Z" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left arm -->
+            <path d="M42 66 Q24 74 20 110 Q18 130 22 148 Q24 154 28 152 Q32 150 34 144 Q30 126 34 106 Q38 86 46 76Z" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left hand -->
+            <ellipse cx="24" cy="158" rx="9" ry="12" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right arm -->
+            <path d="M118 66 Q136 74 140 110 Q142 130 138 148 Q136 154 132 152 Q128 150 126 144 Q130 126 126 106 Q122 86 114 76Z" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right hand -->
+            <ellipse cx="136" cy="158" rx="9" ry="12" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left leg -->
+            <path d="M60 168 L52 240 Q50 268 52 290 Q53 298 60 298 Q67 298 68 290 L70 240 L74 168Z" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left foot -->
+            <ellipse cx="56" cy="304" rx="12" ry="8" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right leg -->
+            <path d="M100 168 L108 240 Q110 268 108 290 Q107 298 100 298 Q93 298 92 290 L90 240 L86 168Z" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right foot -->
+            <ellipse cx="104" cy="304" rx="12" ry="8" fill="#fde8d0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Face details -->
+            <circle cx="72" cy="26" r="3" fill="#c8a882" opacity=".5"/>
+            <circle cx="88" cy="26" r="3" fill="#c8a882" opacity=".5"/>
+            <path d="M73 35 Q80 40 87 35" stroke="#c8a882" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <!-- Body midline -->
+            <line x1="80" y1="62" x2="80" y2="168" stroke="#c8a882" stroke-width=".8" stroke-dasharray="3,3" opacity=".4"/>
+            <!-- Collarbone -->
+            <path d="M56 68 Q80 72 104 68" stroke="#c8a882" stroke-width="1" fill="none" opacity=".5"/>
+            <!-- Navel -->
+            <circle cx="80" cy="128" r="2.5" fill="#c8a882" opacity=".4"/>
+            <!-- Knee marks -->
+            <ellipse cx="58" cy="238" rx="9" ry="6" fill="none" stroke="#c8a882" stroke-width="1" opacity=".4"/>
+            <ellipse cx="102" cy="238" rx="9" ry="6" fill="none" stroke="#c8a882" stroke-width="1" opacity=".4"/>
+            <!-- Label text -->
+            <text x="80" y="330" text-anchor="middle" font-size="9" fill="#8aab97" font-family="DM Sans,sans-serif" font-weight="600">FRONT VIEW</text>
+            <!-- Hot zone overlays (invisible, just for tap label reference) -->
+            <g id="front-zones" opacity="0">
+              <rect x="58" y="4" width="44" height="50" data-lbl="Head"/>
+              <rect x="68" y="50" width="24" height="16" data-lbl="Neck"/>
+              <rect x="38" y="64" width="84" height="50" data-lbl="Chest"/>
+              <rect x="30" y="110" width="100" height="58" data-lbl="Abdomen"/>
+              <rect x="26" y="62" width="22" height="90" data-lbl="L Arm"/>
+              <rect x="112" y="62" width="22" height="90" data-lbl="R Arm"/>
+              <rect x="44" y="165" width="36" height="80" data-lbl="L Thigh"/>
+              <rect x="80" y="165" width="36" height="80" data-lbl="R Thigh"/>
+              <rect x="46" y="238" width="28" height="60" data-lbl="L Leg"/>
+              <rect x="86" y="238" width="28" height="60" data-lbl="R Leg"/>
+              <rect x="44" y="295" width="28" height="20" data-lbl="L Foot"/>
+              <rect x="88" y="295" width="28" height="20" data-lbl="R Foot"/>
+            </g>
+          </svg>
+          <!-- Pins container -->
+          <div id="pins-front" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none"></div>
+        </div>
+
+        <!-- BACK VIEW -->
+        <div id="body-back" style="position:relative;user-select:none;cursor:crosshair;display:none" onclick="pinDrop(event,'back')" ontouchend="handleTouch(event,'back')">
+          <svg width="160" height="340" viewBox="0 0 160 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Head -->
+            <ellipse cx="80" cy="28" rx="22" ry="26" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Neck -->
+            <rect x="72" y="50" width="16" height="14" rx="4" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Torso back -->
+            <path d="M42 64 Q30 68 28 100 L26 160 Q26 168 34 168 L126 168 Q134 168 134 160 L132 100 Q130 68 118 64 Q102 58 80 58 Q58 58 42 64Z" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left arm -->
+            <path d="M42 66 Q24 74 20 110 Q18 130 22 148 Q24 154 28 152 Q32 150 34 144 Q30 126 34 106 Q38 86 46 76Z" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <ellipse cx="24" cy="158" rx="9" ry="12" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right arm -->
+            <path d="M118 66 Q136 74 140 110 Q142 130 138 148 Q136 154 132 152 Q128 150 126 144 Q130 126 126 106 Q122 86 114 76Z" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <ellipse cx="136" cy="158" rx="9" ry="12" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Left leg -->
+            <path d="M60 168 L52 240 Q50 268 52 290 Q53 298 60 298 Q67 298 68 290 L70 240 L74 168Z" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <ellipse cx="56" cy="304" rx="12" ry="8" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Right leg -->
+            <path d="M100 168 L108 240 Q110 268 108 290 Q107 298 100 298 Q93 298 92 290 L90 240 L86 168Z" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <ellipse cx="104" cy="304" rx="12" ry="8" fill="#f5d9c0" stroke="#c8a882" stroke-width="1.5"/>
+            <!-- Spine -->
+            <line x1="80" y1="62" x2="80" y2="168" stroke="#c8a882" stroke-width="1" stroke-dasharray="2,3" opacity=".5"/>
+            <!-- Shoulder blades -->
+            <ellipse cx="62" cy="85" rx="12" ry="16" fill="none" stroke="#c8a882" stroke-width="1" opacity=".35"/>
+            <ellipse cx="98" cy="85" rx="12" ry="16" fill="none" stroke="#c8a882" stroke-width="1" opacity=".35"/>
+            <!-- Sacrum highlight -->
+            <ellipse cx="80" cy="155" rx="14" ry="10" fill="none" stroke="#c8a882" stroke-width="1" stroke-dasharray="2,2" opacity=".5"/>
+            <!-- Knee marks -->
+            <ellipse cx="58" cy="238" rx="9" ry="6" fill="none" stroke="#c8a882" stroke-width="1" opacity=".4"/>
+            <ellipse cx="102" cy="238" rx="9" ry="6" fill="none" stroke="#c8a882" stroke-width="1" opacity=".4"/>
+            <!-- Heel marks -->
+            <ellipse cx="56" cy="295" rx="8" ry="5" fill="none" stroke="#c8a882" stroke-width="1" stroke-dasharray="2,2" opacity=".5"/>
+            <ellipse cx="104" cy="295" rx="8" ry="5" fill="none" stroke="#c8a882" stroke-width="1" stroke-dasharray="2,2" opacity=".5"/>
+            <text x="80" y="330" text-anchor="middle" font-size="9" fill="#8aab97" font-family="DM Sans,sans-serif" font-weight="600">BACK VIEW</text>
+          </svg>
+          <div id="pins-back" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none"></div>
+        </div>
+
+        <!-- Location label panel -->
+        <div style="flex:1;min-width:0">
+          <div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Marked Locations</div>
+          <div id="loc-tags" style="display:flex;flex-direction:column;gap:6px;min-height:40px">
+            <div style="font-size:12px;color:var(--ink4);font-weight:500;font-style:italic">Tap body to mark wound site</div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="flbl" style="margin-bottom:5px">Size (cm) <span class="ftag">Opt</span></div>
+            <input type="text" id="md-sz" placeholder="e.g. 4×3">
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden location text (for saving) -->
+      <input type="hidden" id="md-loc">
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Clinical Notes <span class="ftag">Optional</span></div>
+      <textarea id="md-note" placeholder="Peri-wound condition, odour, pain, observations…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="closeOv('ov-dress')">Cancel</button>
+      <button class="btn btn-main btn-sm" onclick="saveDress()">✅ Done → Set Follow-up</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ FOLLOW-UP MODAL ═══ -->
+<div class="overlay" id="ov-fu">
+<div class="modal">
+  <div class="drag"></div>
+  <div class="modal-inner">
+    <div class="modal-hd">📅 Step 3 — Next Visit</div>
+    <div class="modal-sub" id="mfu-sub">Loading…</div>
+
+    <div class="fgrp">
+      <div class="flbl">Return After</div>
+      <div class="tg g4" id="fu-days">
+        <div class="tap" onclick="setDay(1,this)"><span class="ti">1️⃣</span>1 Day<span class="ck">✔</span></div>
+        <div class="tap on" onclick="setDay(2,this)"><span class="ti">2️⃣</span>2 Days<span class="ck">✔</span></div>
+        <div class="tap" onclick="setDay(3,this)"><span class="ti">3️⃣</span>3 Days<span class="ck">✔</span></div>
+        <div class="tap" onclick="setDay(7,this)"><span class="ti">7️⃣</span>1 Week<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Exact Date</div>
+      <input type="date" id="fu-date">
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Priority</div>
+      <div class="tg g3">
+        <div class="tap on" id="pri-r" onclick="selPri('Routine')"><span class="ti">🟢</span>Routine<span class="ck">✔</span></div>
+        <div class="tap" id="pri-u" onclick="selPri('Urgent')"><span class="ti">🟡</span>Urgent<span class="ck">✔</span></div>
+        <div class="tap" id="pri-c" onclick="selPri('Critical')"><span class="ti">🔴</span>Critical<span class="ck">✔</span></div>
+      </div>
+    </div>
+
+    <div class="fgrp">
+      <div class="flbl">Instructions for Next Visit <span class="ftag">Optional</span></div>
+      <textarea id="fu-inst" placeholder="Reassess wound, change dressing, check swab report…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="skipFu()">Skip</button>
+      <button class="btn btn-sky btn-sm" onclick="saveFu()">📅 Set Reminder — Complete ✔</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SCANNER -->
+<div class="scan-ov" id="scan-ov">
+<div class="scan-box">
+  <div style="font-size:15px;font-weight:700;margin-bottom:3px;color:var(--ink)">📷 Scan CR Barcode</div>
+  <div style="font-size:12px;color:var(--ink4);margin-bottom:14px;font-weight:500">Hold the barcode in front of the camera</div>
+  <div id="sv-w">
+    <video id="sv" autoplay muted playsinline></video>
+    <div class="scan-anim"></div>
+    <div class="scan-corners"></div>
+  </div>
+  <div id="scan-st">Starting camera…</div>
+  <div class="scan-res" id="scan-res">✅ <span id="scan-val"></span></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-main btn-sm" id="scan-use" onclick="useScan()" style="display:none;flex:1">✅ Use This</button>
+    <button class="btn btn-ghost btn-sm" onclick="closeScan()" style="flex:1">✕ Cancel</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ── STORAGE ────────────────────────────────────
+let pts = JSON.parse(localStorage.getItem('wsc_aiims_v1')||'[]');
+const save = () => localStorage.setItem('wsc_aiims_v1', JSON.stringify(pts));
+const todayStr = new Date().toISOString().split('T')[0];
+document.getElementById('rpt-date').value = todayStr;
+document.getElementById('f-time').value = new Date().toTimeString().slice(0,5);
+
+// ── CLOCK ──────────────────────────────────────
+function tick(){
+  const n = new Date();
+  document.getElementById('clk').textContent = n.toLocaleTimeString('en-IN',{hour12:false,hour:'2-digit',minute:'2-digit'});
+  document.getElementById('hdt').textContent = n.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  const h = n.getHours();
+  document.getElementById('greet').textContent = h<5?'Good Night 🌙':h<12?'Good Morning ☀️':h<17?'Good Afternoon 🌤':h<20?'Good Evening 🌅':'Good Night 🌙';
+  document.getElementById('gdate').textContent = n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · Wound & Stoma Care Clinic';
+}
+setInterval(tick,1000); tick();
+
+// ── TABS ───────────────────────────────────────
+function goTab(id){
+  ['dash','add','list','rpt'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===id);
+    document.getElementById('bn-'+t).classList.toggle('active',t===id);
+  });
+  if(id==='dash') renderDash();
+  if(id==='list') renderList();
+}
+
+// ── FORM STATE ─────────────────────────────────
+let ageVal=45, gender='Female', careType='', wardSel='';
+
+function chAge(d){ ageVal=Math.max(1,Math.min(110,ageVal+d)); document.getElementById('age-v').textContent=ageVal; }
+
+function selG(g){
+  gender=g;
+  ['Male','Female','Other'].forEach(x=>document.getElementById('gn-'+x[0].toLowerCase()).classList.remove('on','on-pk','on-b'));
+  document.getElementById('gn-'+g[0].toLowerCase()).classList.add(g==='Female'?'on-pk':g==='Male'?'on-b':'on');
+}
+
+function pickW(el){
+  document.getElementById('ward-g').querySelectorAll('.tap').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  wardSel = el.textContent.replace(/[✔\n\t]/g,'').trim();
+  document.getElementById('f-ward').value='';
+}
+
+function selType(t){
+  careType=t;
+  document.getElementById('type-g').querySelectorAll('.type-btn').forEach(b=>{
+    b.className='type-btn';
+  });
+  event.currentTarget.classList.add('sel-'+t);
+}
+
+// ── SAVE CALL ──────────────────────────────────
+function saveCall(){
+  const name = document.getElementById('f-name').value.trim();
+  if(!name){ alert('Patient name is required!'); document.getElementById('f-name').focus(); return; }
+  if(!careType){ alert('Please select care category!'); return; }
+  const ward = document.getElementById('f-ward').value.trim() || wardSel;
+  const p = {
+    id: Date.now(),
+    crNo: document.getElementById('f-cr').value.trim(),
+    name, age: ageVal, gender, ward, careType,
+    callTime: document.getElementById('f-time').value,
+    callDate: todayStr,
+    status: 'Call',
+    history: [{step:'Call',date:todayStr,time:document.getElementById('f-time').value,note:'Call received'}],
+    attend: null, dressing: null, followUp: null,
+  };
+  pts.unshift(p); save();
+  // Reset form
+  document.getElementById('f-cr').value='';
+  document.getElementById('f-name').value='';
+  document.getElementById('f-ward').value='';
+  document.getElementById('f-time').value=new Date().toTimeString().slice(0,5);
+  document.getElementById('ward-g').querySelectorAll('.tap').forEach(t=>t.classList.remove('on'));
+  document.getElementById('type-g').querySelectorAll('.type-btn').forEach(b=>b.className='type-btn');
+  ageVal=45; document.getElementById('age-v').textContent='45';
+  wardSel=''; careType=''; gender='Female';
+  selG('Female');
+  goTab('dash');
+}
+
+// ── MODAL HELPERS ──────────────────────────────
+let aId=null, selM={}, multiM={};
+const openOv = id => document.getElementById(id).classList.add('open');
+const closeOv = id => document.getElementById(id).classList.remove('open');
+['ov-attend','ov-dress','ov-fu'].forEach(id=>{
+  document.getElementById(id).addEventListener('click', e=>{
+    if(e.target===document.getElementById(id)) closeOv(id);
+  });
+});
+function sT(el,key){
+  el.parentElement.querySelectorAll('.tap').forEach(t=>t.classList.remove('on','on-g','on-a','on-r','on-b','on-v'));
+  el.classList.add('on');
+  selM[key]=el.textContent.replace(/[✔\n\t]+/g,' ').trim();
+}
+function mT(el,key){
+  el.classList.toggle('on');
+  if(!multiM[key]) multiM[key]=new Set();
+  const txt=el.textContent.replace(/[✔\n\t]+/g,' ').trim();
+  el.classList.contains('on') ? multiM[key].add(txt) : multiM[key].delete(txt);
+}
+function resetOv(id){
+  document.getElementById(id).querySelectorAll('.tap').forEach(t=>t.classList.remove('on','on-g','on-a','on-r','on-b','on-v'));
+  document.getElementById(id).querySelectorAll('textarea,input[type=text]').forEach(t=>t.value='');
+}
+
+// ── ATTEND ────────────────────────────────────
+function openAttend(id){
+  aId=id; selM={}; multiM={};
+  const p=pts.find(x=>x.id===id);
+  document.getElementById('ma-sub').textContent = p.name + (p.crNo?' — CR: '+p.crNo:'') + (p.ward?' · '+p.ward:'');
+  document.getElementById('ma-time').value=new Date().toTimeString().slice(0,5);
+  resetOv('ov-attend'); openOv('ov-attend');
+}
+function saveAttend(){
+  const p=pts.find(x=>x.id===aId); if(!p) return;
+  p.status='Attended';
+  p.attend={time:document.getElementById('ma-time').value, obs:selM['ma-ob']||'', note:document.getElementById('ma-note').value};
+  p.history.push({step:'Attended',date:todayStr,time:p.attend.time,note:p.attend.obs||'Attended'});
+  save(); closeOv('ov-attend'); setTimeout(()=>openDress(aId),320);
+}
+
+// ── DRESSING ──────────────────────────────────
+function openDress(id){
+  aId=id; selM={}; multiM={};
+  const p=pts.find(x=>x.id===id);
+  document.getElementById('md-sub').textContent = p.name+(p.crNo?' — CR: '+p.crNo:'');
+  resetOv('ov-dress');
+  document.getElementById('md-sz').value='';
+  document.getElementById('md-note').value='';
+  resetBodyMap();
+  openOv('ov-dress');
+}
+function saveDress(){
+  const p=pts.find(x=>x.id===aId); if(!p) return;
+  p.status='Dressing Done';
+  p.dressing={
+    date:todayStr, wtype:selM['md-wtype']||'', stage:selM['md-stg']||'',
+    exudate:selM['md-ex']||'', condition:selM['md-cd']||'', dressing:selM['md-dress']||'',
+    interventions:multiM['md-inter']?[...multiM['md-inter']].join(', '):'',
+    location:document.getElementById('md-loc').value,
+    size:document.getElementById('md-sz').value,
+    note:document.getElementById('md-note').value,
+  };
+  p.history.push({step:'Dressing Done',date:todayStr,time:new Date().toTimeString().slice(0,5),
+    note:[p.dressing.dressing,p.dressing.interventions].filter(Boolean).join(', ')||'Dressing done'});
+  save(); closeOv('ov-dress'); setTimeout(()=>openFu(aId),320);
+}
+
+// ── FOLLOW-UP ─────────────────────────────────
+let fuPri='Routine';
+function selPri(p){
+  fuPri=p;
+  [['Routine','pri-r','on'],['Urgent','pri-u','on-a'],['Critical','pri-c','on-r']].forEach(([x,id,cls])=>{
+    document.getElementById(id).classList.remove('on','on-a','on-r');
+    if(x===p) document.getElementById(id).classList.add(cls);
+  });
+}
+function setDay(d,el){
+  const dt=new Date(); dt.setDate(dt.getDate()+d);
+  document.getElementById('fu-date').value=dt.toISOString().split('T')[0];
+  document.getElementById('fu-days').querySelectorAll('.tap').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+function openFu(id){
+  aId=id; fuPri='Routine';
+  const p=pts.find(x=>x.id===id);
+  document.getElementById('mfu-sub').textContent=p.name+(p.crNo?' — CR: '+p.crNo:'');
+  const d2=new Date(); d2.setDate(d2.getDate()+2);
+  document.getElementById('fu-date').value=d2.toISOString().split('T')[0];
+  document.getElementById('fu-inst').value='';
+  document.getElementById('fu-days').querySelectorAll('.tap').forEach((t,i)=>t.classList.toggle('on',i===1));
+  selPri('Routine'); openOv('ov-fu');
+}
+function saveFu(){
+  const fuDate=document.getElementById('fu-date').value;
+  if(!fuDate){ alert('Please select a date!'); return; }
+  const p=pts.find(x=>x.id===aId); if(!p) return;
+  p.followUp={date:fuDate, priority:fuPri, instructions:document.getElementById('fu-inst').value};
+  p.status='Follow-up';
+  p.history.push({step:'Follow-up Set',date:todayStr,time:new Date().toTimeString().slice(0,5),note:'Next: '+fuDate+' ('+fuPri+')'});
+  save(); closeOv('ov-fu'); renderDash();
+  alert('✅ Complete!\nReminder set: '+new Date(fuDate).toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'}));
+}
+function skipFu(){
+  const p=pts.find(x=>x.id===aId);
+  if(p&&p.status==='Dressing Done'){p.status='Follow-up'; save();}
+  closeOv('ov-fu'); renderDash();
+}
+function delPt(id){
+  if(!confirm('Delete this patient record?')) return;
+  pts=pts.filter(x=>x.id!==id); save(); renderDash(); renderList();
+}
+
+// ── FU BADGE ──────────────────────────────────
+function fuBadge(d){
+  if(!d) return '';
+  const t=new Date(); t.setHours(0,0,0,0);
+  const f=new Date(d); f.setHours(0,0,0,0);
+  const diff=Math.round((f-t)/86400000);
+  if(diff<0)  return `<span class="fu fu-o">🔴 ${Math.abs(diff)}d overdue</span>`;
+  if(diff===0) return `<span class="fu fu-t">🟡 Due Today</span>`;
+  if(diff===1) return `<span class="fu fu-tm">🔵 Tomorrow</span>`;
+  return `<span class="fu fu-ok">🟢 ${new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}</span>`;
+}
+
+// ── CARE TYPE DISPLAY ─────────────────────────
+const typeInfo = {
+  wound:    {ico:'🩹', lbl:'Wound Care',     av:'av-wound'},
+  stoma:    {ico:'🔵', lbl:'Stoma Care',     av:'av-stoma'},
+  pressure: {ico:'🛏️', lbl:'Pressure Ulcer', av:'av-pressure'},
+  fistula:  {ico:'🩸', lbl:'Fistula/Drain',  av:'av-fistula'},
+  chronic:  {ico:'⏳', lbl:'Chronic Wound',  av:'av-chronic'},
+  both:     {ico:'✳️', lbl:'Multiple',        av:'av-both'},
+};
+
+// ── BUILD CARD ────────────────────────────────
+const ORDER = ['Call','Attended','Dressing Done','Follow-up'];
+const STEPS = [{ico:'📞',lbl:'Called'},{ico:'👁',lbl:'Attend'},{ico:'🩹',lbl:'Dressing'},{ico:'📅',lbl:'Follow-up'}];
+
+function buildCard(p){
+  const ti = typeInfo[p.careType]||typeInfo.wound;
+  const cur = ORDER.indexOf(p.status);
+  const gIco = p.gender==='Female'?'👩':p.gender==='Male'?'👨':'🧑';
+
+  const strip = STEPS.map((s,i)=>{
+    let cls='', oc='';
+    if(i<cur) cls='done';
+    else if(i===cur){ cls='curr';
+      if(s.lbl==='Attend')   oc=`onclick="openAttend(${p.id})"`;
+      if(s.lbl==='Dressing') oc=`onclick="openDress(${p.id})"`;
+      if(s.lbl==='Follow-up')oc=`onclick="openFu(${p.id})"`;
+    } else if(i===cur+1){ cls='next';
+      if(s.lbl==='Attend')   oc=`onclick="openAttend(${p.id})"`;
+      if(s.lbl==='Dressing') oc=`onclick="openDress(${p.id})"`;
+      if(s.lbl==='Follow-up')oc=`onclick="openFu(${p.id})"`;
+    }
+    return `<div class="ss ${cls}" ${oc}><span class="ss-ico">${s.ico}</span>${s.lbl}</div>`;
+  }).join('');
+
+  const statCls = p.status==='Follow-up'||p.status==='Dressing Done'?'tag-g':p.status==='Attended'?'tag-a':'tag-r';
+
+  const dressTxt = p.dressing ? `<div class="pt-extra">
+    🩹 ${[p.dressing.wtype,p.dressing.stage,p.dressing.condition,p.dressing.dressing].filter(Boolean).join(' · ')}
+    ${p.dressing.interventions?'<br>💉 '+p.dressing.interventions:''}</div>` : '';
+
+  const fuTxt = p.followUp ? `<div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap">
+    ${fuBadge(p.followUp.date)}
+    ${p.followUp.priority!=='Routine'?`<span class="fu ${p.followUp.priority==='Urgent'?'fu-t':'fu-o'}">${p.followUp.priority}</span>`:''}
+  </div>` : '';
+
+  return `<div class="pt">
+    <div class="pt-body">
+      <div class="pt-av ${ti.av}">${ti.ico}</div>
+      <div style="flex:1;min-width:0">
+        <div class="pt-name">${p.name} ${gIco}</div>
+        <div class="pt-tags">
+          ${p.crNo?`<span class="tag">🪪 CR ${p.crNo}</span>`:''}
+          <span class="tag">${p.age}y</span>
+          ${p.ward?`<span class="tag">🏥 ${p.ward}</span>`:''}
+          ${p.callTime?`<span class="tag">📞 ${p.callTime}</span>`:''}
+          <span class="tag tag-type">${ti.ico} ${ti.lbl}</span>
+          <span class="tag ${statCls}">${p.status}</span>
+        </div>
+        ${dressTxt}${fuTxt}
+      </div>
+      <button class="pt-del" onclick="delPt(${p.id})">🗑</button>
+    </div>
+    <div class="sstrip">${strip}</div>
+  </div>`;
+}
+
+// ── RENDER DASHBOARD ──────────────────────────
+function renderDash(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const overdue=pts.filter(p=>{
+    if(!p.followUp||p.status!=='Follow-up') return false;
+    const f=new Date(p.followUp.date); f.setHours(0,0,0,0);
+    return f<=now;
+  });
+
+  // Notif dot on home tab
+  document.getElementById('notif-dot').classList.toggle('show', overdue.length>0);
+
+  const rb=document.getElementById('remind-box');
+  if(overdue.length){
+    rb.innerHTML=`<div class="remind">
+      <div class="remind-hd">🔔 Follow-up Reminders
+        <span style="background:var(--rose);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px">${overdue.length}</span>
+      </div>
+      ${overdue.map(p=>`<div class="remind-row">
+        <div>
+          <div class="remind-name">${p.name} ${p.gender==='Female'?'👩':'👨'} ${p.crNo?'<span style="font-size:11px;font-weight:500;color:#a16207">CR '+p.crNo+'</span>':''}</div>
+          <div class="remind-info">${p.ward?'🏥 '+p.ward+' · ':''} ${fuBadge(p.followUp.date)}</div>
+          ${p.followUp.instructions?`<div style="font-size:11px;color:#a16207;margin-top:3px">📋 ${p.followUp.instructions}</div>`:''}
+        </div>
+        <button class="btn btn-amber btn-xs" onclick="openAttend(${p.id})" style="flex-shrink:0">👁 Attend</button>
+      </div>`).join('')}
+    </div>`;
+  } else rb.innerHTML='';
+
+  const tp    = pts.filter(p=>p.callDate===todayStr);
+  const pend  = tp.filter(p=>p.status==='Call');
+  const done  = tp.filter(p=>p.status==='Dressing Done'||p.status==='Follow-up');
+  const fuDue = pts.filter(p=>p.followUp&&p.followUp.date===todayStr&&p.status==='Follow-up');
+
+  document.getElementById('cnt-p').textContent = pend.length;
+  document.getElementById('cnt-f').textContent = fuDue.length;
+  document.getElementById('cnt-d').textContent = done.length;
+
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-bar" style="background:var(--sky)"></div>
+      <div class="stat-n" style="color:var(--sky)">${tp.length}</div><div class="stat-l">Today</div></div>
+    <div class="stat"><div class="stat-bar" style="background:var(--gold)"></div>
+      <div class="stat-n" style="color:var(--gold)">${pend.length}</div><div class="stat-l">Pending</div></div>
+    <div class="stat"><div class="stat-bar" style="background:var(--accent2)"></div>
+      <div class="stat-n" style="color:var(--accent2)">${done.length}</div><div class="stat-l">Done</div></div>
+    <div class="stat"><div class="stat-bar" style="background:var(--rose)"></div>
+      <div class="stat-n" style="color:var(--rose)">${overdue.length}</div><div class="stat-l">Reminders</div></div>`;
+
+  document.getElementById('list-pending').innerHTML = pend.length
+    ? pend.map(buildCard).join('')
+    : `<div class="empty"><span class="empty-ico">🎉</span><p>No pending calls — all clear!</p></div>`;
+
+  document.getElementById('list-fu').innerHTML = fuDue.length
+    ? fuDue.map(buildCard).join('')
+    : `<div class="empty"><span class="empty-ico">✅</span><p>No follow-ups scheduled for today.</p></div>`;
+
+  document.getElementById('list-done').innerHTML = done.length
+    ? done.map(buildCard).join('')
+    : `<div class="empty"><span class="empty-ico">📋</span><p>No patients completed yet today.</p></div>`;
+}
+
+function renderList(){
+  const q=(document.getElementById('srch').value||'').toLowerCase();
+  const fs=document.getElementById('fstat').value;
+  const list=pts.filter(p=>{
+    const mq=!q||p.name.toLowerCase().includes(q)||(p.crNo||'').includes(q)||(p.ward||'').toLowerCase().includes(q);
+    return mq&&(!fs||p.status===fs);
+  });
+  document.getElementById('all-list').innerHTML = list.length
+    ? list.map(buildCard).join('')
+    : `<div class="empty"><span class="empty-ico">🔍</span><p>No patients found.</p></div>`;
+}
+
+// ── REPORT ────────────────────────────────────
+function genRpt(){
+  const date=document.getElementById('rpt-date').value||todayStr;
+  const nurse=document.getElementById('rpt-nurse').value;
+  const rem=document.getElementById('rpt-rem').value;
+  const dp=pts.filter(p=>p.callDate===date);
+  if(!dp.length){
+    document.getElementById('rpt-out').innerHTML=`<div class="empty"><span class="empty-ico">📭</span><p>No records for this date.</p></div>`;
+    return;
+  }
+  const ti=typeInfo;
+  let L=[];
+  L.push(`════════════════════════════════════════════════`);
+  L.push(`   WOUND & STOMA CARE CLINIC — IPD DAILY ROUND`);
+  L.push(`   AIIMS Jodhpur · Department of Nursing`);
+  L.push(`════════════════════════════════════════════════`);
+  L.push(`Date    : ${date}`);
+  L.push(`Nurse   : ${nurse}`);
+  L.push(`Total   : ${dp.length}  |  Pending: ${dp.filter(p=>p.status==='Call').length}  |  Completed: ${dp.filter(p=>['Dressing Done','Follow-up'].includes(p.status)).length}`);
+  L.push(`────────────────────────────────────────────────`);
+  dp.forEach((p,i)=>{
+    const info=ti[p.careType]||ti.wound;
+    L.push(``);
+    L.push(`[${String(i+1).padStart(2,'0')}] ${p.name}  (${p.gender}, ${p.age} yrs)${p.crNo?'  |  CR: '+p.crNo:''}`);
+    L.push(`      Ward      : ${p.ward||'—'}`);
+    L.push(`      Category  : ${info.ico} ${info.lbl}`);
+    L.push(`      Call Time : ${p.callTime||'—'}    Status: ${p.status}`);
+    if(p.attend){
+      L.push(`      Attended  : ${p.attend.time}    Condition: ${p.attend.obs||'—'}`);
+      if(p.attend.note) L.push(`      Obs Notes : ${p.attend.note}`);
+    }
+    if(p.dressing){
+      L.push(`      Wound     : ${[p.dressing.wtype,p.dressing.stage].filter(Boolean).join(' ')||'—'} ${p.dressing.location?'@ '+p.dressing.location:''} ${p.dressing.size?'('+p.dressing.size+')':''}`);
+      L.push(`      Condition : ${p.dressing.condition||'—'}    Exudate: ${p.dressing.exudate||'—'}`);
+      L.push(`      Dressing  : ${p.dressing.dressing||'—'}`);
+      if(p.dressing.interventions) L.push(`      Action    : ${p.dressing.interventions}`);
+      if(p.dressing.note) L.push(`      Clin Note : ${p.dressing.note}`);
+    }
+    if(p.followUp){
+      L.push(`      Next Visit: ${p.followUp.date}  (${p.followUp.priority})`);
+      if(p.followUp.instructions) L.push(`      Instr     : ${p.followUp.instructions}`);
+    }
+    L.push(`      ──────────────────────────────────────────`);
+  });
+  if(rem){ L.push(''); L.push(`REMARKS:`); L.push(rem); }
+  L.push('');
+  L.push(`Report Generated : ${new Date().toLocaleString('en-IN')}`);
+  L.push(`Nurse Signature  : _______________________________`);
+  L.push(`════════════════════════════════════════════════`);
+  document.getElementById('rpt-out').innerHTML=`<div class="rpt-box" id="rpt-text">${L.join('\n')}</div>`;
+}
+function printRpt(){
+  const el=document.getElementById('rpt-text');
+  if(!el){alert('Generate report first!');return;}
+  const w=window.open('','_blank');
+  w.document.write(`<html><head><title>IPD Round Report — Wound & Stoma Care · AIIMS Jodhpur</title></head><body><pre style="font-family:'Courier New',monospace;font-size:12px;padding:28px;line-height:1.85;color:#1a1a1a">${el.textContent}</pre></body></html>`);
+  w.print(); w.close();
+}
+function copyRpt(){
+  const el=document.getElementById('rpt-text');
+  if(!el){alert('Generate report first!');return;}
+  navigator.clipboard.writeText(el.textContent).then(()=>alert('✅ Report copied to clipboard!'));
+}
+
+// ── SCANNER ───────────────────────────────────
+let cr=null, ss=null, ls='';
+async function openScan(){
+  document.getElementById('scan-ov').classList.add('open');
+  document.getElementById('scan-res').style.display='none';
+  document.getElementById('scan-use').style.display='none';
+  document.getElementById('scan-st').textContent='Starting camera…'; ls='';
+  try{
+    if(typeof ZXing!=='undefined'){
+      cr=new ZXing.BrowserMultiFormatReader();
+      const devs=await ZXing.BrowserCodeReader.listVideoInputDevices();
+      const did=devs.length>1?devs[devs.length-1].deviceId:(devs[0]?.deviceId);
+      document.getElementById('scan-st').textContent='🔍 Searching for barcode…';
+      await cr.decodeFromVideoDevice(did,'sv',res=>{if(res){ls=res.getText();showScan(ls);}});
+    } else await fallCam();
+  }catch(e){document.getElementById('scan-st').textContent='⚠️ '+e.message; await fallCam();}
+}
+async function fallCam(){
+  try{
+    ss=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    document.getElementById('sv').srcObject=ss;
+    document.getElementById('scan-st').textContent='📷 Camera ready — aim at barcode';
+  }catch(e){document.getElementById('scan-st').textContent='❌ Camera unavailable. Enter manually.';}
+}
+function showScan(txt){
+  document.getElementById('scan-val').textContent=txt;
+  document.getElementById('scan-res').style.display='block';
+  document.getElementById('scan-use').style.display='flex';
+  document.getElementById('scan-st').textContent='✅ Scanned successfully!';
+  try{const c=new AudioContext();const o=c.createOscillator();const g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=0.3;o.start();o.stop(c.currentTime+0.15);}catch(e){}
+}
+function useScan(){document.getElementById('f-cr').value=ls;closeScan();}
+function closeScan(){
+  document.getElementById('scan-ov').classList.remove('open');
+  if(cr){try{cr.reset();}catch(e){}cr=null;}
+  if(ss){ss.getTracks().forEach(t=>t.stop());ss=null;}
+  document.getElementById('sv').srcObject=null;
+}
+document.getElementById('scan-ov').addEventListener('click',e=>{if(e.target===document.getElementById('scan-ov'))closeScan();});
+
+// ── BODY MAP ──────────────────────────────────
+const frontZones = [
+  {x:58,y:4,w:44,h:50,lbl:'Head'},
+  {x:68,y:50,w:24,h:16,lbl:'Neck'},
+  {x:38,y:64,w:84,h:46,lbl:'Chest'},
+  {x:34,y:108,w:92,h:58,lbl:'Abdomen'},
+  {x:26,y:62,w:20,h:94,lbl:'Left Arm'},
+  {x:114,y:62,w:20,h:94,lbl:'Right Arm'},
+  {x:16,y:148,w:16,h:24,lbl:'Left Hand'},
+  {x:128,y:148,w:16,h:24,lbl:'Right Hand'},
+  {x:44,y:165,w:34,h:76,lbl:'Left Thigh'},
+  {x:82,y:165,w:34,h:76,lbl:'Right Thigh'},
+  {x:46,y:238,w:26,h:60,lbl:'Left Leg'},
+  {x:86,y:238,w:26,h:60,lbl:'Right Leg'},
+  {x:44,y:296,w:26,h:18,lbl:'Left Foot'},
+  {x:88,y:296,w:26,h:18,lbl:'Right Foot'},
+];
+const backZones = [
+  {x:58,y:4,w:44,h:50,lbl:'Back of Head'},
+  {x:68,y:50,w:24,h:16,lbl:'Nape'},
+  {x:38,y:64,w:84,h:46,lbl:'Upper Back'},
+  {x:34,y:108,w:92,h:42,lbl:'Lower Back'},
+  {x:60,y:148,w:40,h:20,lbl:'Sacrum'},
+  {x:26,y:62,w:20,h:94,lbl:'Left Arm (Post)'},
+  {x:114,y:62,w:20,h:94,lbl:'Right Arm (Post)'},
+  {x:16,y:148,w:16,h:24,lbl:'Left Hand'},
+  {x:128,y:148,w:16,h:24,lbl:'Right Hand'},
+  {x:44,y:165,w:34,h:76,lbl:'Left Buttock'},
+  {x:82,y:165,w:34,h:76,lbl:'Right Buttock'},
+  {x:46,y:238,w:26,h:60,lbl:'Left Calf'},
+  {x:86,y:238,w:26,h:60,lbl:'Right Calf'},
+  {x:44,y:286,w:26,h:28,lbl:'Left Heel'},
+  {x:88,y:286,w:26,h:28,lbl:'Right Heel'},
+];
+
+let bodyPins = []; // [{view,x,y,lbl,id}]
+let currentView = 'front';
+let pinCounter = 0;
+
+function showView(v){
+  currentView = v;
+  document.getElementById('body-front').style.display = v==='front'?'block':'none';
+  document.getElementById('body-back').style.display  = v==='back' ?'block':'none';
+  document.getElementById('vb-front').classList.toggle('active', v==='front');
+  document.getElementById('vb-back').classList.toggle('active',  v==='back');
+}
+
+function getLabel(x, y, zones){
+  for(const z of zones){
+    if(x>=z.x && x<=z.x+z.w && y>=z.y && y<=z.y+z.h) return z.lbl;
+  }
+  return 'Body';
+}
+
+function pinDrop(e, view){
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pxX = e.clientX - rect.left;
+  const pxY = e.clientY - rect.top;
+  // Store as % of element size so pins survive layout changes
+  const pctX = (pxX / rect.width)  * 100;
+  const pctY = (pxY / rect.height) * 100;
+  // Map to SVG coords for zone lookup
+  const svgX = pxX * (160 / rect.width);
+  const svgY = pxY * (340 / rect.height);
+  const zones = view==='front' ? frontZones : backZones;
+  const lbl = getLabel(svgX, svgY, zones);
+  const id = ++pinCounter;
+  bodyPins.push({view, pctX, pctY, lbl, id});
+  renderPins();
+}
+
+function renderPins(){
+  ['front','back'].forEach(v=>{
+    const container = document.getElementById('pins-'+v);
+    container.innerHTML = '';
+    bodyPins.filter(p=>p.view===v).forEach((p,i)=>{
+      const pin = document.createElement('div');
+      pin.className = 'pin';
+      pin.style.left = p.pctX+'%';
+      pin.style.top  = p.pctY+'%';
+      pin.innerHTML = `<div class="pin-dot">${i+1}</div>`;
+      container.appendChild(pin);
+    });
+  });
+  // Update tags panel
+  const panel = document.getElementById('loc-tags');
+  if(!bodyPins.length){
+    panel.innerHTML = '<div style="font-size:12px;color:var(--ink4);font-weight:500;font-style:italic">Tap body to mark wound site</div>';
+    document.getElementById('md-loc').value = '';
+    return;
+  }
+  panel.innerHTML = bodyPins.map((p,i)=>`
+    <div class="loc-tag-item">
+      <span>${i+1}. ${p.view==='back'?'🔄':'👁'} ${p.lbl}</span>
+      <button onclick="removePin(${p.id})">×</button>
+    </div>`).join('');
+  document.getElementById('md-loc').value = bodyPins.map((p,i)=>`${i+1}. [${p.view==='back'?'Back':'Front'}] ${p.lbl}`).join('; ');
+}
+
+function handleTouch(e, view){
+  // Prevent double-firing with onclick on mobile
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pxX = t.clientX - rect.left;
+  const pxY = t.clientY - rect.top;
+  const pctX = (pxX / rect.width)  * 100;
+  const pctY = (pxY / rect.height) * 100;
+  const svgX = pxX * (160 / rect.width);
+  const svgY = pxY * (340 / rect.height);
+  const zones = view==='front' ? frontZones : backZones;
+  const lbl = getLabel(svgX, svgY, zones);
+  const id = ++pinCounter;
+  bodyPins.push({view, pctX, pctY, lbl, id});
+  renderPins();
+}
+
+function removePin(id){
+  bodyPins = bodyPins.filter(p=>p.id!==id);
+  renderPins();
+}
+
+function clearPins(){
+  bodyPins = [];
+  renderPins();
+}
+
+function resetBodyMap(){
+  bodyPins = []; pinCounter = 0;
+  renderPins();
+  showView('front');
+}
+
+// ── INIT ──────────────────────────────────────
+selG('Female'); renderDash();
+</script>
+
+<!-- INSTALL BANNER -->
+<div class="install-bar" id="install-bar">
+  <div style="font-size:32px">🩺</div>
+  <div class="install-bar-txt">
+    <div class="install-bar-title">Install WSC Round App</div>
+    <div class="install-bar-sub">Works offline · No internet needed · Like an APK</div>
+  </div>
+  <button class="install-btn" id="install-btn" onclick="doInstall()">⬇ Install</button>
+  <button class="install-close" onclick="dismissInstall()">✕</button>
+</div>
+
+<!-- OFFLINE TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── SERVICE WORKER REGISTRATION ────────────────
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => {
+        console.log('[WSC] SW registered:', reg.scope);
+        // Check for updates
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          nw.addEventListener('statechange', () => {
+            if(nw.state === 'installed' && navigator.serviceWorker.controller){
+              showToast('🔄 App updated! Refresh for latest version.');
+            }
+          });
+        });
+      })
+      .catch(err => console.log('[WSC] SW error:', err));
+  });
+}
+
+// ── INSTALL PROMPT ─────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after 3 seconds
+  setTimeout(() => {
+    if(!isInstalled()) document.getElementById('install-bar').classList.add('show');
+  }, 3000);
+});
+
+function isInstalled(){
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.navigator.standalone === true;
+}
+
+async function doInstall(){
+  if(!deferredPrompt){ showIOSGuide(); return; }
+  document.getElementById('install-bar').classList.remove('show');
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if(outcome === 'accepted'){
+    showToast('✅ WSC Round App installed successfully!');
+  }
+  deferredPrompt = null;
+}
+
+function dismissInstall(){
+  document.getElementById('install-bar').classList.remove('show');
+  localStorage.setItem('installDismissed', Date.now());
+}
+
+// iOS Safari install guide
+function showIOSGuide(){
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS){
+    alert('📱 iPhone pe install karne ke liye:\n\n1. Safari browser mein open karo\n2. Neeche Share button (⬆) tap karo\n3. "Add to Home Screen" select karo\n4. "Add" tap karo\n\n✅ App home screen pe aa jayega!');
+  } else {
+    alert('📱 Install karne ke liye:\n\n1. Chrome browser mein open karo\n2. Menu (⋮) tap karo\n3. "Add to Home Screen" select karo\n4. "Add" tap karo\n\n✅ App install ho jayega!');
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-bar').classList.remove('show');
+  showToast('🎉 WSC Round App installed!');
+  deferredPrompt = null;
+});
+
+// Hide banner if already installed
+if(isInstalled()){
+  document.getElementById('install-bar').style.display = 'none';
+}
+
+// ── TOAST UTILITY ──────────────────────────────
+function showToast(msg, duration=3500){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── OFFLINE / ONLINE DETECTION ─────────────────
+function updateOnlineStatus(){
+  if(!navigator.onLine){
+    showToast('📵 Offline mode — data saved locally', 5000);
+  } else {
+    showToast('✅ Back online');
+  }
+}
+window.addEventListener('offline', updateOnlineStatus);
+window.addEventListener('online', updateOnlineStatus);
+
+// ── FOLLOW-UP NOTIFICATIONS ────────────────────
+async function requestNotifPermission(){
+  if(!('Notification' in window)) return;
+  if(Notification.permission === 'default'){
+    const perm = await Notification.requestPermission();
+    if(perm === 'granted') showToast('🔔 Notifications enabled for reminders!');
+  }
+}
+
+// Check follow-up reminders on load
+function checkFollowUpReminders(){
+  if(Notification.permission !== 'granted') return;
+  const todayStr = new Date().toISOString().split('T')[0];
+  const pts = JSON.parse(localStorage.getItem('wsc_aiims_v1')||'[]');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const due = pts.filter(p => {
+    if(!p.followUp || p.status !== 'Follow-up') return false;
+    const f = new Date(p.followUp.date); f.setHours(0,0,0,0);
+    return f <= today;
+  });
+  if(due.length > 0 && document.hidden){
+    new Notification(`🔔 WSC Round — ${due.length} Follow-up Due`, {
+      body: due.slice(0,3).map(p=>p.name).join(', ') + (due.length>3?` +${due.length-3} more`:''),
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="%230d7a4f"/><text y="130" x="96" font-size="110" text-anchor="middle">🩺</text></svg>',
+      tag: 'wsc-fu',
+      requireInteraction: true,
+    });
+  }
+}
+
+// Request notification permission after install
+setTimeout(() => {
+  if(isInstalled()) requestNotifPermission();
+  checkFollowUpReminders();
+}, 2000);
+
+// ── HASH ROUTING (for shortcuts) ───────────────
+function handleHash(){
+  const h = window.location.hash.replace('#','');
+  if(h === 'add') goTab('add');
+  else if(h === 'dash') goTab('dash');
+}
+window.addEventListener('hashchange', handleHash);
+handleHash();
+</script>
+</body>
+</html>
